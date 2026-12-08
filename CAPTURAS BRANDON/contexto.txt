@@ -1,1 +1,40 @@
+1. Máquina virtual
 
+En VirtualBox se ejecuta alpine-vm2, con Alpine Linux, 512 MB de RAM y 4 GB de disco. La red está en adaptador puente, así la máquina virtual tiene su propia IP dentro de la red.
+
+2. Arranque y red en Linux
+
+Al arrancar se iniciaron servicios como syslog, crond y sshd. Se inició sesión como root y con ip a se vio la IP 192.168.43.52.
+
+Después aparecen mensajes soft lockup: el kernel avisa que la CPU virtual estuvo trabada varios minutos. Suele ocurrir si la computadora anfitriona se suspende o está sobrecargada.
+
+3. Conexión remota por SSH
+
+Desde Windows, el intento a 192.168.50.95 falló por tiempo de espera. La conexión a 192.168.43.52 sí funcionó.
+
+4. Agente Zabbix en Linux
+
+Se descargó y ejecutó install-agent-alpine.sh, que instaló Zabbix Agent 2 (8.0.0), lo configuró en modo activo y lo agregó al arranque. El servicio quedó iniciado.
+
+5. Servicio SNMP en Linux
+
+SNMP sirve para consultar información de equipos por la red.
+
+Al principio snmpd no existía, así que se instaló con apk add.
+Se configuró en el puerto UDP 161, con el nombre ap-piso1-aula101-scz.
+Se activó al arranque y se probó detenerlo e iniciarlo, con resultado correcto.
+6. Agente Zabbix en Windows
+
+Se intentó instalar en laptop-win-2 con PowerShell, y hubo varios errores:
+
+No se pudo detener el servicio al reiniciarlo.
+No hubo conexión con 192.168.43.102:9000.
+No se pudo resolver cdn.zabbix.com (posible falla de internet o DNS).
+Un comando se pegó incluyendo los símbolos >>, lo que causó un error de sintaxis.
+7. Control de servicios en Windows
+
+Se detuvo e inició Spooler, el servicio de impresión. Stop-Service Star falló porque no existe un servicio con ese nombre.
+
+Conceptos aplicados
+
+Virtualización, arranque y kernel, servicios (demonios), permisos de administrador y root, instalación de paquetes, redes y administración remota.
