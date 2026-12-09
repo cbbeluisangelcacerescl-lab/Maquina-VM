@@ -1,0 +1,398 @@
+/* ============================================================================
+ * Tema Institucional UNIFRANZ para Zabbix 7.0 LTS
+ * Paleta oficial UNIFRANZ: Naranja (#F37021), Negro (#111111) y Blanco (#FFFFFF)
+ * Reemplaza acentos azules de Zabbix e integra logos transparentes sin recorte.
+ * ============================================================================ */
+
+:root {
+    --unifranz-black: #111111;
+    --unifranz-charcoal: #1c1c1e;
+    --unifranz-white: #ffffff;
+    --unifranz-orange: #f37021;
+    --unifranz-orange-hover: #d95a10;
+    --unifranz-orange-soft: rgba(243, 112, 33, 0.16);
+    --unifranz-border: #e5e7eb;
+    --unifranz-ok: #16a34a;
+    --unifranz-warn: #d97706;
+    --unifranz-crit: #dc2626;
+}
+
+/* --- Reemplazo oficial de logos Zabbix por logos UNIFRANZ transparentes --- */
+div.zabbix-logo {
+    background-color: transparent !important;
+    background-image: url('../img/unifranz-logo.png') !important;
+    background-repeat: no-repeat !important;
+    background-position: center center !important;
+    background-size: contain !important;
+    width: 240px !important;
+    height: 92px !important;
+    margin: 0 auto !important;
+}
+
+div.zabbix-logo svg,
+div.zabbix-logo-sidebar svg,
+div.zabbix-logo-sidebar-compact svg {
+    display: none !important;
+}
+
+.sidebar .sidebar-header {
+    min-height: 62px !important;
+    padding: 10px 12px 8px 14px !important;
+    align-items: center !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.sidebar .logo {
+    display: flex !important;
+    align-items: center !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+}
+
+div.zabbix-logo-sidebar {
+    background-color: transparent !important;
+    background-image: url('../img/unifranz-logo-sidebar.png') !important;
+    background-repeat: no-repeat !important;
+    background-position: left center !important;
+    background-size: contain !important;
+    width: 142px !important;
+    height: 52px !important;
+    flex-shrink: 0 !important;
+}
+
+.sidebar.is-compact:not(.is-opened) .sidebar-header {
+    justify-content: center !important;
+    padding: 10px 6px !important;
+}
+
+.sidebar.is-compact:not(.is-opened) .logo {
+    justify-content: center !important;
+}
+
+div.zabbix-logo-sidebar-compact {
+    background-color: transparent !important;
+    background-image: url('../img/unifranz-logo2.png') !important;
+    background-repeat: no-repeat !important;
+    background-position: center center !important;
+    background-size: contain !important;
+    width: 30px !important;
+    height: 30px !important;
+    margin: 0 auto !important;
+}
+
+/* --- Barra lateral: Negro + Naranja + Blanco --- */
+.sidebar {
+    background-color: var(--unifranz-black) !important;
+    border-right: 2px solid var(--unifranz-orange) !important;
+}
+
+.sidebar .menu-main > li > a,
+.sidebar .menu-user > li > a {
+    color: #f4f4f5 !important;
+}
+
+.sidebar .menu-main > li.is-selected > a,
+.sidebar .menu-main > li > a:hover,
+.sidebar .menu-main .submenu > li.is-selected > a,
+.sidebar .menu-main .submenu > li > a:hover,
+.sidebar .menu-user > li > a:hover {
+    border-left: 3px solid var(--unifranz-orange) !important;
+    background-color: var(--unifranz-orange-soft) !important;
+    color: var(--unifranz-white) !important;
+}
+
+.sidebar .menu-main > li.is-selected > a::before,
+.sidebar .menu-main > li > a:hover::before {
+    color: var(--unifranz-orange) !important;
+}
+
+.unifranz-sidebar-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 14px 10px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: var(--unifranz-charcoal);
+    border: 1px solid rgba(243, 112, 33, 0.55);
+    color: var(--unifranz-white);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.sidebar.is-compact:not(.is-opened) .unifranz-sidebar-badge {
+    display: none;
+}
+
+.unifranz-sidebar-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--unifranz-orange);
+    box-shadow: 0 0 8px var(--unifranz-orange);
+    flex-shrink: 0;
+}
+
+/* --- Reemplazo de botones y enlaces azules de Zabbix por Naranja/Negro --- */
+button:not(.btn-alt):not(.btn-grey):not(.btn-icon):not(.btn-link):not(.btn-overlay-close):not(.btn-debug),
+.btn:not(.btn-alt):not(.btn-grey):not(.btn-icon):not(.btn-link) {
+    background-color: var(--unifranz-orange) !important;
+    border-color: var(--unifranz-orange) !important;
+    color: var(--unifranz-white) !important;
+}
+
+button:not(.btn-alt):not(.btn-grey):not(.btn-icon):not(.btn-link):not(.btn-overlay-close):not(.btn-debug):hover,
+.btn:not(.btn-alt):not(.btn-grey):not(.btn-icon):not(.btn-link):hover {
+    background-color: var(--unifranz-orange-hover) !important;
+    border-color: var(--unifranz-orange-hover) !important;
+}
+
+.btn-alt {
+    color: var(--unifranz-orange) !important;
+    border-color: var(--unifranz-orange) !important;
+}
+
+.btn-alt:hover {
+    background-color: var(--unifranz-orange-soft) !important;
+}
+
+a {
+    color: #c2410c;
+}
+
+a:hover {
+    color: var(--unifranz-orange);
+}
+
+.ui-tabs-nav .ui-tabs-active a,
+.filter-btn-container .selected,
+.table-paging .paging-selected {
+    border-color: var(--unifranz-orange) !important;
+    color: var(--unifranz-orange) !important;
+}
+
+/* --- Pantalla de Login UNIFRANZ + Etiqueta "Basado en Zabbix" --- */
+body:has(.signin-container) {
+    background: linear-gradient(145deg, #111111 0%, #1c1c1e 65%, #3b1908 100%) !important;
+}
+
+.server-name {
+    color: #f4f4f5 !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+}
+
+.signin-container {
+    background-color: var(--unifranz-white) !important;
+    border-top: 5px solid var(--unifranz-orange) !important;
+    border-bottom: 4px solid var(--unifranz-black) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45) !important;
+}
+
+.signin-container .signin-logo {
+    margin-bottom: 6px !important;
+    padding-bottom: 4px !important;
+}
+
+.signin-container input[type="text"]:focus,
+.signin-container input[type="password"]:focus {
+    border-color: var(--unifranz-orange) !important;
+}
+
+.unifranz-login-subtitle {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--unifranz-orange);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.unifranz-powered-by {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 16px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background-color: #f4f4f5;
+    border: 1px solid #e4e4e7;
+    color: #3f3f46;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* ============================================================================
+ * Vista Ejecutiva UNIFRANZ Overview (unifranz.overview)
+ * ============================================================================ */
+
+.unifranz-banner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    background: linear-gradient(125deg, #111111 0%, #1c1c1e 68%, #7c2d12 100%);
+    color: #ffffff;
+    border-left: 5px solid var(--unifranz-orange);
+}
+
+.unifranz-banner h2 {
+    margin: 0 0 4px 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.unifranz-banner p {
+    margin: 0;
+    font-size: 13px;
+    color: #e4e4e7;
+}
+
+.unifranz-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.unifranz-kpi-card {
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: var(--unifranz-white);
+    border: 1px solid var(--unifranz-border);
+    border-top: 3px solid var(--unifranz-black);
+    box-shadow: 0 1px 3px rgba(17, 17, 17, 0.06);
+}
+
+.unifranz-kpi-card.is-accent {
+    border-top-color: var(--unifranz-orange);
+}
+
+body.dark-theme .unifranz-kpi-card,
+body.dark-theme .unifranz-sede-card,
+body.dark-theme .unifranz-panel {
+    background: #1c1c1e;
+    border-color: #2e2e32;
+    color: #f4f4f5;
+}
+
+.unifranz-kpi-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #52525b;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+body.dark-theme .unifranz-kpi-label {
+    color: #a1a1aa;
+}
+
+.unifranz-kpi-value {
+    font-size: 28px;
+    font-weight: 700;
+    margin-top: 6px;
+    line-height: 1.1;
+}
+
+.unifranz-kpi-sub {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #71717a;
+}
+
+.unifranz-sedes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.unifranz-sede-card {
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: var(--unifranz-white);
+    border: 1px solid var(--unifranz-border);
+}
+
+.unifranz-sede-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(113, 113, 122, 0.22);
+}
+
+.unifranz-sede-title {
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.unifranz-host-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    font-size: 13px;
+    border-bottom: 1px dashed rgba(113, 113, 122, 0.22);
+}
+
+.unifranz-host-row:last-child {
+    border-bottom: none;
+}
+
+.unifranz-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.unifranz-pill-ok {
+    background: rgba(22, 163, 74, 0.14);
+    color: #15803d;
+}
+
+.unifranz-pill-warn {
+    background: rgba(243, 112, 33, 0.18);
+    color: #c2410c;
+}
+
+.unifranz-pill-crit {
+    background: rgba(220, 38, 38, 0.16);
+    color: #b91c1c;
+}
+
+body.dark-theme .unifranz-pill-ok { color: #4ade80; }
+body.dark-theme .unifranz-pill-warn { color: #fb923c; }
+body.dark-theme .unifranz-pill-crit { color: #f87171; }
+
+.unifranz-panel {
+    padding: 16px;
+    border-radius: 8px;
+    background: var(--unifranz-white);
+    border: 1px solid var(--unifranz-border);
+    margin-bottom: 18px;
+}
+
+.unifranz-panel h3 {
+    margin: 0 0 12px 0;
+    font-size: 15px;
+    font-weight: 700;
+    border-left: 3px solid var(--unifranz-orange);
+    padding-left: 8px;
+}

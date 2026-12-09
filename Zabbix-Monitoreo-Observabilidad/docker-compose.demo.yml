@@ -1,0 +1,89 @@
+# ==============================================================================
+# Entorno Demo Lab & Sede Simulada (Fase 1)
+# Uso: docker-compose -f docker-compose.yml -f docker-compose.demo.yml up -d
+# ==============================================================================
+
+services:
+  demo-moodle:
+    build:
+      context: ./demo-lab/mock-moodle
+    container_name: unifranz-demo-moodle
+    restart: unless-stopped
+    ports:
+      - "8089:8080"
+    networks:
+      - monitoring-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/health | grep -q ok || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  demo-portal-db:
+    image: postgres:16-alpine
+    container_name: unifranz-demo-portal-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: portal_academico
+      POSTGRES_USER: portal_user
+      POSTGRES_PASSWORD: DemoPortalDb2026!
+      TZ: ${TZ:-America/La_Paz}
+    networks:
+      - monitoring-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portal_user -d portal_academico"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  demo-wifi-snmp:
+    build:
+      context: ./demo-lab/mock-wifi-snmp
+    container_name: unifranz-demo-wifi-snmp
+    restart: unless-stopped
+    networks:
+      - monitoring-net
+
+  demo-wifi-topology:
+    build:
+      context: ./demo-lab/mock-wifi-topology
+    container_name: unifranz-demo-wifi-topology
+    restart: unless-stopped
+    ports:
+      - "8100:8100"
+    networks:
+      - monitoring-net
+
+  zabbix-agent2-local:
+    image: zabbix/zabbix-agent2:alpine-7.0-latest
+    container_name: unifranz-zabbix-agent2
+    restart: unless-stopped
+    environment:
+      ZBX_HOSTNAME: zabbix-core-node
+      ZBX_SERVER_HOST: zabbix-server
+    depends_on:
+      - zabbix-server
+    networks:
+      - monitoring-net
+
+  zabbix-proxy-sede:
+    image: zabbix/zabbix-proxy-sqlite3:alpine-7.0-latest
+    container_name: unifranz-proxy-sede-cbb
+    restart: unless-stopped
+    environment:
+      ZBX_HOSTNAME: proxy-sede-cbb
+      ZBX_SERVER_HOST: zabbix-server
+      ZBX_SERVER_PORT: 10051
+      ZBX_PROXYMODE: 0
+      ZBX_PROXYLOCALBUFFER: 24
+      ZBX_CONFIGFREQUENCY: 60
+      TZ: ${TZ:-America/La_Paz}
+    volumes:
+      - zabbix_proxy_cbb_data:/var/lib/zabbix/db_data
+    depends_on:
+      - zabbix-server
+    networks:
+      - monitoring-net
+
+volumes:
+  zabbix_proxy_cbb_data:

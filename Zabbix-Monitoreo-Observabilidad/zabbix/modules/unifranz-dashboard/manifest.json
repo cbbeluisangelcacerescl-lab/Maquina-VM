@@ -1,0 +1,25 @@
+{
+    "manifest_version": 2,
+    "id": "unifranz-dashboard",
+    "type": "module",
+    "name": "UNIFRANZ Observabilidad Universitaria",
+    "namespace": "UnifranzDashboard",
+    "version": "1.0.0",
+    "author": "Equipo Observabilidad TI - UNIFRANZ Bolivia",
+    "url": "https://unifranz.edu.bo",
+    "description": "Identidad visual institucional UNIFRANZ y panel ejecutivo consolidado por sedes, servicios academicos y SLA.",
+    "actions": {
+        "unifranz.overview": {
+            "class": "UnifranzOverview",
+            "view": "unifranz.overview"
+        }
+    },
+    "assets": {
+        "css": [
+            "unifranz-theme.css"
+        ],
+        "js": [
+            "unifranz-branding.js"
+        ]
+    }
+}
