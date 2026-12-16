@@ -6,6 +6,8 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-BFF%20%2B%20Reports-009688?style=for-the-badge)
 ![React](https://img.shields.io/badge/Portal-React%20%2B%20Vite-61DAFB?style=for-the-badge)
 
+### VIDEO DEL PROYECTO: https://github.com/cbbeluisangelcacerescl-lab/Maquina-VM/releases/download/v1.0/Video-Plataforma.de.Monitoreo.Zabbix.mp4
+
 Solución integral de monitoreo de sistemas operativos, observabilidad de servicios académicos y transparencia institucional diseñada para la **Universidad Privada Franz Tamayo (UNIFRANZ — Bolivia)** sobre **Zabbix 7.0 LTS**, **PostgreSQL 16 + TimescaleDB**, **Redis**, **FastAPI** y **React + Tailwind CSS**.
 
 ---
